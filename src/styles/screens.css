@@ -284,6 +284,8 @@
    TELA 4 — RITUAL PRÉ-SONO
    ===================================================== */
 .is-night .tabbar { background: var(--bg); }
+.view-ritual { animation: none; }
+.view-ritual > .flow-in { animation-duration: .45s; }
 .sky { position: relative; height: 140px; margin: 0 -20px 6px; overflow: hidden; }
 .sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .moon { animation: float 7s ease-in-out infinite; transform-origin: center; }

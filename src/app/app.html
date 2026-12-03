@@ -1,0 +1,78 @@
+<div class="stage">
+  <aside class="stage-info" [inert]="state.activeActivity() !== null">
+    <div class="info-brand"><img class="logo" src="pausa.svg" alt="" /><strong>Pausa</strong></div>
+    <p class="info-tagline">Recupere seu tempo. Volte para o que importa.</p>
+    <p class="info-sub">
+      Protótipo demonstrativo da SenTi Tech. Navegue pelo celular ao lado ou use o roteiro abaixo.
+    </p>
+    <div class="info-steps">
+      <p>Roteiro de demonstração</p>
+      @for (step of guide; track step.route) {
+        <button class="info-step" type="button" [routerLink]="['/', step.route]">
+          <b>{{ $index + 1 }}</b> {{ step.label }}
+        </button>
+      }
+    </div>
+    <button class="info-reset" type="button" (click)="resetDemo()">Reiniciar demonstração</button>
+    <p class="info-foot">Dados de exemplo. Nada é salvo e nenhuma rede social é aberta.</p>
+  </aside>
+
+  <div class="device" [class.is-night]="route() === 'ritual'">
+    <div class="statusbar" aria-hidden="true">
+      <span>{{ clock() }}</span>
+      <span class="status-icons">
+        <svg viewBox="0 0 18 12" width="18" height="12">
+          <rect x="0" y="8" width="3" height="4" rx="1" />
+          <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
+          <rect x="10" y="3" width="3" height="9" rx="1" />
+          <rect x="15" y="0" width="3" height="12" rx="1" />
+        </svg>
+        <svg viewBox="0 0 26 12" width="26" height="12">
+          <rect
+            x=".5"
+            y=".5"
+            width="22"
+            height="11"
+            rx="3.5"
+            fill="none"
+            stroke="currentColor"
+            opacity=".45"
+          />
+          <rect x="2.5" y="2.5" width="15" height="7" rx="2" />
+          <rect x="24" y="4" width="2" height="4" rx="1" opacity=".45" />
+        </svg>
+      </span>
+    </div>
+
+    <main class="screen" #screen tabindex="-1" [inert]="state.activeActivity() !== null">
+      <router-outlet />
+    </main>
+    <nav
+      class="tabbar"
+      aria-label="Navegação principal"
+      [hidden]="route() === 'sessao'"
+      [inert]="state.activeActivity() !== null"
+    >
+      @for (tab of tabs; track tab.route) {
+        <button
+          class="tab"
+          type="button"
+          [routerLink]="['/', tab.route]"
+          [class.is-active]="route() === tab.route"
+          [attr.aria-current]="route() === tab.route ? 'page' : null"
+        >
+          <span [pausaIcon]="tab.icon"></span><span>{{ tab.label }}</span>
+        </button>
+      }
+    </nav>
+
+    @if (state.activeActivity(); as selection) {
+      <pausa-activity-dialog [activity]="selection.activity" (dismissed)="closeActivity()" />
+    }
+    <div class="toast-root" aria-live="polite">
+      @if (toast()) {
+        <div class="toast">{{ toast() }}</div>
+      }
+    </div>
+  </div>
+</div>

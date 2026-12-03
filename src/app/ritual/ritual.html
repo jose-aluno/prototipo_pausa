@@ -1,0 +1,102 @@
+@for (current of [phase()]; track current) {
+  <div class="flow flow-in">
+    @switch (current) {
+      @case ('choose') {
+        <header pausaTopbar="Ritual pré-sono" (back)="goHome()"></header>
+        <div pausaSky></div>
+        <h1 class="title">Está chegando a hora de descansar.</h1>
+        <p class="lead">
+          Deixe o celular de lado por alguns minutos. Escolha como quer encerrar o dia.
+        </p>
+        <div class="night-options" role="radiogroup" aria-label="Atividade de relaxamento">
+          @for (option of options; track option.id) {
+            <button
+              class="night-opt"
+              type="button"
+              role="radio"
+              [class.is-selected]="choice() === option"
+              [attr.aria-checked]="choice() === option"
+              (click)="choice.set(option)"
+            >
+              <span class="tile"><span [pausaIcon]="option.icon"></span></span>
+              <span
+                ><strong>{{ option.title }}</strong
+                ><small>{{ option.desc }}</small></span
+              >
+              <em>{{ option.min }} min</em>
+            </button>
+          }
+        </div>
+        <footer class="view-footer">
+          <button class="btn btn-primary btn-block" type="button" (click)="goTo('active')">
+            <span pausaIcon="moon"></span><span>Iniciar atividade</span>
+          </button>
+          <button class="btn btn-ghost btn-block" type="button" (click)="complete()">
+            Concluir ritual
+          </button>
+        </footer>
+      }
+      @case ('active') {
+        @let option = choice();
+        <header
+          [pausaTopbar]="option.title"
+          backLabel="Trocar atividade"
+          (back)="goTo('choose')"
+        ></header>
+        <p class="kicker" style="margin-top: 12px">{{ option.min }} min · sem pressa</p>
+        <h1 class="title">{{ option.title }}</h1>
+        <div style="margin-top: 22px">
+          @switch (option.id) {
+            @case ('respiracao') {
+              <pausa-breathing [exhale]="6" [rounds]="6" [autoStart]="true" />
+              <p class="demo-note" style="margin-top: 4px">
+                Inspire pelo nariz e solte o ar devagar pela boca.
+              </p>
+            }
+            @case ('leitura') {
+              <article class="night-reading">
+                @for (paragraph of option.paragraphs; track paragraph) {
+                  <p>{{ paragraph }}</p>
+                }
+              </article>
+            }
+            @case ('reflexao') {
+              <div class="prompts">
+                @for (prompt of option.prompts; track prompt) {
+                  <div class="prompt">
+                    <span pausaIcon="sparkle"></span><span>{{ prompt }}</span>
+                  </div>
+                }
+              </div>
+              <label class="section-label" for="night-note" style="display: block"
+                >Se quiser, escreva só para você</label
+              >
+              <textarea id="night-note" class="night-note" placeholder="Hoje eu…"></textarea>
+              <p class="demo-note">Nada é salvo neste protótipo.</p>
+            }
+          }
+        </div>
+        <footer class="view-footer">
+          <button class="btn btn-primary btn-block" type="button" (click)="complete()">
+            <span pausaIcon="check"></span><span>Concluir ritual</span>
+          </button>
+        </footer>
+      }
+      @case ('end') {
+        <div class="night-end">
+          <div pausaSky></div>
+          <div class="goodnight">
+            <h1 class="title">Por hoje, está tudo bem.</h1>
+            <p class="lead">Descanse e aproveite sua pausa.</p>
+            <p class="goodnight-sign">Boa noite, {{ state.userName }}.</p>
+          </div>
+        </div>
+        <footer class="view-footer">
+          <button class="btn btn-ghost btn-block" type="button" routerLink="/inicio">
+            Voltar ao início
+          </button>
+        </footer>
+      }
+    }
+  </div>
+}

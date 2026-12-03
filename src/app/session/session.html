@@ -1,0 +1,243 @@
+<header pausaTopbar="Sessão com propósito" (back)="goHome()"></header>
+<div class="progress" aria-hidden="true">
+  @for (label of stages; track label) {
+    <span [class.is-done]="$index < stage()" [class.is-current]="$index === stage()"></span>
+  }
+</div>
+<p class="progress-label">Etapa {{ stage() + 1 }} de {{ stages.length }} · {{ stages[stage()] }}</p>
+
+@for (current of [step()]; track current) {
+  <div class="flow flow-in">
+    @switch (current) {
+      @case ('intent') {
+        <h1 class="title">O que você veio fazer?</h1>
+        <p class="lead">Ter uma intenção clara ajuda a entrar e sair no seu tempo.</p>
+        <div class="options" role="radiogroup" aria-label="Intenção">
+          @for (option of data.intents; track option.id) {
+            <button
+              class="option"
+              type="button"
+              role="radio"
+              [class.is-selected]="intent() === option"
+              [attr.aria-checked]="intent() === option"
+              (click)="selectIntent(option)"
+            >
+              <span [pausaIcon]="option.icon"></span
+              ><span class="option-label">{{ option.label }}</span>
+              <span class="check-dot"><span pausaIcon="check"></span></span>
+            </button>
+          }
+        </div>
+        <div class="other-field" [hidden]="intent()?.id !== 'outro'">
+          <label for="other-input">Conte em poucas palavras</label>
+          <input
+            #otherInput
+            id="other-input"
+            class="field"
+            maxlength="40"
+            autocomplete="off"
+            placeholder="Ex.: ver o perfil de um amigo"
+            [value]="other()"
+            (input)="other.set(otherInput.value)"
+            (keydown.enter)="goTo('setup')"
+          />
+        </div>
+        <footer class="view-footer">
+          <button
+            class="btn btn-primary btn-block"
+            type="button"
+            [disabled]="!intent()"
+            (click)="goTo('setup')"
+          >
+            <span>Continuar</span><span pausaIcon="arrowRight"></span>
+          </button>
+        </footer>
+      }
+      @case ('setup') {
+        <h1 class="title">Onde e por quanto tempo?</h1>
+        <p class="lead">Escolha a rede e um tempo que faça sentido para a sua intenção.</p>
+        <p class="section-label">Rede social</p>
+        <div class="net-grid" role="radiogroup" aria-label="Rede social">
+          @for (option of data.networks; track option.id) {
+            <button
+              class="net"
+              type="button"
+              role="radio"
+              [class.is-selected]="network() === option"
+              [attr.aria-checked]="network() === option"
+              (click)="network.set(option)"
+            >
+              <span class="tile"><span [pausaIcon]="option.icon"></span></span
+              ><span>{{ option.name }}</span>
+            </button>
+          }
+        </div>
+        <p class="section-label">Duração</p>
+        <div class="segmented" role="radiogroup" aria-label="Duração">
+          @for (option of data.durations; track option) {
+            <button
+              class="seg"
+              type="button"
+              role="radio"
+              [class.is-selected]="duration() === option"
+              [attr.aria-checked]="duration() === option"
+              (click)="duration.set(option)"
+            >
+              <strong>{{ option }}</strong><span>min</span>
+            </button>
+          }
+        </div>
+        <div class="recap">
+          @if (intent(); as selected) {
+            <span class="pill"><span [pausaIcon]="selected.icon"></span> {{ intentText() }}</span>
+          }
+          @if (network(); as selected) {
+            <span class="pill"><span [pausaIcon]="selected.icon"></span> {{ selected.name }}</span>
+          }
+          @if (duration(); as selected) {
+            <span class="pill"><span pausaIcon="clock"></span> {{ selected }} min</span>
+          }
+        </div>
+        <footer class="view-footer">
+          <button
+            class="btn btn-primary btn-block"
+            type="button"
+            [disabled]="!network() || !duration()"
+            (click)="goTo('toll')"
+          >
+            <span>Confirmar</span><span pausaIcon="arrowRight"></span>
+          </button>
+          <button class="btn btn-ghost btn-block" type="button" (click)="goTo('intent')">
+            Trocar intenção
+          </button>
+        </footer>
+      }
+      @case ('toll') {
+        <span class="toll-badge"><span pausaIcon="sparkle"></span> Pedágio de atenção</span>
+        <h1 class="title">Antes de continuar, que tal uma pausa rápida?</h1>
+        <div class="card toll-card">
+          <div class="toll-top">
+            <span [class]="'tile cat-' + toll().cat"><span [pausaIcon]="toll().icon"></span></span>
+            <div>
+              <p class="card-cat">Microatividade · cerca de 1 min</p>
+              <h2>{{ toll().title }}</h2>
+            </div>
+          </div>
+          <p class="toll-text">{{ toll().text }}</p>
+          @for (suggestion of [tollIndex()]; track suggestion) {
+            <pausa-countdown-ring [seconds]="60" (done)="tollReady.set(true)" />
+          }
+          <button class="link-btn" type="button" (click)="swapToll()">
+            <span pausaIcon="refresh"></span> Sugerir outra pausa
+          </button>
+        </div>
+        <footer class="view-footer">
+          <button
+            class="btn btn-primary btn-block"
+            type="button"
+            [class.is-ready]="tollReady()"
+            (click)="completeToll()"
+          >
+            <span pausaIcon="check"></span><span>Concluir atividade</span>
+          </button>
+        </footer>
+      }
+      @case ('done') {
+        @if (network(); as selected) {
+          <div
+            pausaSuccess="Boa pausa!"
+            text="Você deu um respiro para o corpo e para a mente. Agora, siga com a sua intenção."
+          ></div>
+          <div class="card mirror">
+            <p class="card-cat">Sua intenção para esta sessão</p>
+            <p class="mirror-text">{{ intentText() }}</p>
+            <div class="chips-row">
+              <span class="pill"
+                ><span [pausaIcon]="selected.icon"></span> {{ selected.name }}</span
+              >
+              <span class="pill"><span pausaIcon="clock"></span> {{ duration() }} min</span>
+            </div>
+          </div>
+          <footer class="view-footer">
+            <button class="btn btn-primary btn-block" type="button" (click)="startSession()">
+              <span>Continuar para {{ selected.name }}</span
+              ><span pausaIcon="arrowRight"></span>
+            </button>
+            <button class="btn btn-ghost btn-block" type="button" routerLink="/inicio">
+              Mudei de ideia, voltar ao início
+            </button>
+          </footer>
+        }
+      }
+      @case ('open') {
+        @if (network(); as selected) {
+          <div class="handoff">
+            <div class="handoff-orb"><span [pausaIcon]="selected.icon"></span></div>
+            <h1 class="title center">Aproveite seus {{ duration() }} minutos</h1>
+            <p class="lead center">
+              Aqui o Pausa abriria o {{ selected.name }}. Quando o tempo acabar, ele volta com uma
+              pergunta rápida.
+            </p>
+            <div class="session-timer">
+              <span class="live-dot"></span> Sessão em andamento ·
+              <strong>{{ formatCountdown(timeLeft()) }}</strong>
+            </div>
+            <p class="demo-note">
+              Demonstração: o {{ selected.name }} não é aberto neste protótipo.
+            </p>
+          </div>
+          <footer class="view-footer">
+            <button class="btn btn-primary btn-block" type="button" (click)="goTo('reflect')">
+              <span>Simular fim da sessão</span><span pausaIcon="arrowRight"></span>
+            </button>
+          </footer>
+        }
+      }
+      @case ('reflect') {
+        <p class="kicker">Espelho de intenção</p>
+        <h1 class="title">Valeu a pena?</h1>
+        <p class="lead">
+          Você entrou no {{ network()?.name }} para
+          <strong>{{ intentText().toLowerCase() }}</strong> por {{ duration() }} minutos.
+        </p>
+        <div class="answers" role="radiogroup" aria-label="Valeu a pena?">
+          @for (option of data.answers; track option.id) {
+            <button
+              class="answer"
+              type="button"
+              role="radio"
+              [class.is-selected]="answer() === option"
+              [attr.aria-checked]="answer() === option"
+              (click)="answer.set(option)"
+            >
+              <span [pausaIcon]="option.icon"></span><span>{{ option.label }}</span>
+            </button>
+          }
+        </div>
+        @if (answer(); as selected) {
+          <div class="feedback" aria-live="polite">
+            <div class="card">
+              <strong>{{ selected.title }}</strong>
+              <p>{{ selected.text }}</p>
+              @if (selected.id === 'nao') {
+                <button class="btn btn-soft btn-block" type="button" routerLink="/pausas">
+                  <span pausaIcon="leaf"></span><span>Ver microatividades</span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+        <footer class="view-footer">
+          <button
+            class="btn btn-primary btn-block"
+            type="button"
+            routerLink="/inicio"
+            [disabled]="!answer()"
+          >
+            Voltar ao início
+          </button>
+        </footer>
+      }
+    }
+  </div>
+}

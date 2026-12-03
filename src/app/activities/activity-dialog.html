@@ -1,0 +1,129 @@
+@let current = activity();
+<div class="sheet-root is-open" animate.leave="sheet-leave">
+  <div
+    class="sheet-backdrop"
+    animate.enter="sheet-backdrop-enter"
+    aria-hidden="true"
+    (click)="dismissed.emit()"
+  ></div>
+  <div
+    #panel
+    class="sheet"
+    animate.enter="sheet-panel-enter"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sheet-title"
+    tabindex="-1"
+    (document:keydown)="handleKey($event)"
+  >
+    <div class="sheet-handle"></div>
+    <button class="icon-btn sheet-x" type="button" aria-label="Fechar" (click)="dismissed.emit()">
+      <span pausaIcon="close"></span>
+    </button>
+    <div class="sheet-inner">
+      @if (completed()) {
+        <div
+          pausaSuccess="Atividade concluída"
+          headingId="sheet-title"
+          text="Mais uma pausa no seu dia. Pequenas escolhas como essa somam."
+        ></div>
+        <div class="sheet-foot">
+          <button class="btn btn-soft btn-block" type="button" (click)="dismissed.emit()">
+            Fechar
+          </button>
+        </div>
+      } @else {
+        <div class="sheet-head">
+          <span [class]="'tile cat-' + current.cat"><span [pausaIcon]="current.icon"></span></span>
+          <div>
+            <p class="card-cat">{{ current.catLabel }} · {{ current.min }} min</p>
+            <h2 class="sheet-title" id="sheet-title">{{ current.title }}</h2>
+          </div>
+        </div>
+        <p class="sheet-text" style="margin-bottom: 18px">{{ current.intro }}</p>
+        @switch (current.type) {
+          @case ('steps') {
+            <ol class="steps">
+              @for (step of current.steps; track step) {
+                <li>
+                  <span>{{ step }}</span>
+                </li>
+              }
+            </ol>
+          }
+          @case ('text') {
+            <div class="read-box">{{ current.text }}</div>
+          }
+          @case ('reading') {
+            <article class="reading">
+              @for (paragraph of current.paragraphs; track paragraph) {
+                <p>{{ paragraph }}</p>
+              }
+            </article>
+          }
+          @case ('quiz') {
+            <p class="quiz-q">{{ current.question }}</p>
+            <div class="quiz-opts">
+              @for (option of current.options; track option) {
+                <button
+                  class="quiz-opt"
+                  type="button"
+                  [disabled]="quizAnswer() !== null"
+                  [class.is-right]="quizAnswer() !== null && $index === current.answer"
+                  [class.is-wrong]="quizAnswer() === $index && $index !== current.answer"
+                  (click)="quizAnswer.set($index)"
+                >
+                  {{ option }}
+                </button>
+              }
+            </div>
+            @if (quizAnswer() !== null) {
+              <div class="quiz-fb" role="status">
+                <strong>{{
+                  quizAnswer() === current.answer
+                    ? 'Isso mesmo!'
+                    : 'A resposta é: ' + current.options[current.answer] + '.'
+                }}</strong>
+                {{ current.explain }}
+              </div>
+            }
+          }
+          @case ('breathing') {
+            <pausa-breathing #breathing />
+            <button
+              class="btn btn-soft btn-block"
+              type="button"
+              [hidden]="breathing.started()"
+              (click)="breathing.start()"
+            >
+              <span pausaIcon="wind"></span><span>Começar respiração</span>
+            </button>
+          }
+          @case ('contact') {
+            <p class="section-label" style="margin-top: 0">Ideias de mensagem</p>
+            <div class="msg-list" role="radiogroup" aria-label="Ideias de mensagem">
+              @for (option of current.messages; track option) {
+                <button
+                  class="msg"
+                  type="button"
+                  role="radio"
+                  [class.is-selected]="message() === option"
+                  [attr.aria-checked]="message() === option"
+                  (click)="message.set(option)"
+                >
+                  {{ option }}
+                </button>
+              }
+            </div>
+            <p class="demo-note">No app, você escolheria um contato. Aqui é só uma demonstração.</p>
+          }
+        }
+        <div class="sheet-foot">
+          <button class="btn btn-primary btn-block" type="button" (click)="complete()">
+            <span pausaIcon="check"></span><span>Concluir atividade</span>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

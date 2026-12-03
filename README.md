@@ -1,64 +1,31 @@
-# Pausa — protótipo demonstrativo (SenTi Tech)
+# Pausa em Angular
 
-Protótipo navegável do app **Pausa**: *Recupere seu tempo. Volte para o que importa.*
-Feito para demonstração acadêmica e validação com usuários. Não tem backend, login, banco de dados
-nem integração real com redes sociais. Todos os números são **dados de exemplo**.
+Versão Angular 22 do protótipo demonstrativo do Pausa, da SenTi Tech. A interface exibe uma moldura de celular com roteiro de apresentação no desktop e ocupa a tela inteira no celular.
 
-## Como executar
+## Executar
 
-**Opção 1 — mais simples:** dê dois cliques em `index.html`. Abre no navegador, sem instalar nada.
-
-**Opção 2 — servidor local** (recomendado para abrir no celular pela mesma rede Wi-Fi):
+Na pasta `pausa-angular`, use npm e uma [versão do Node.js compatível com Angular 22](https://angular.dev/reference/versions).
 
 ```bash
-cd pausa
-python3 -m http.server 8000
-# ou: npx serve .
+npm ci
+npm start
 ```
 
-Acesse `http://localhost:8000`. No celular, use o IP do computador (ex.: `http://192.168.0.10:8000`).
+Abra [http://localhost:4200](http://localhost:4200). Para testar em um celular na mesma rede, execute `npm start -- --host 0.0.0.0` e use o IP do computador na porta 4200.
 
-No computador, o app aparece dentro de uma moldura de smartphone, com um roteiro de demonstração ao lado
-(em telas largas). No celular, ocupa a tela inteira.
+## Telas
 
-## As quatro telas
+| Rota | Fluxo |
+| --- | --- |
+| `#inicio` | Saudação, gráfico da semana, contador de microatividades e atalhos |
+| `#sessao` | Intenção, escolha da rede e duração, pedágio de atenção, sessão simulada e reflexão |
+| `#pausas` | Seis microatividades com painel de detalhes, quiz, respiração e sugestões de mensagem |
+| `#ritual` | Modo noturno com respiração, leitura e reflexão sobre o dia |
 
-| Tela | Endereço | O que demonstra |
-|---|---|---|
-| 1. Início | `#inicio` | Saudação, tempo recuperado (exemplo), microatividades feitas, atalhos principais |
-| 2. Sessão com propósito | `#sessao` | Intenção → rede e duração → pedágio de atenção (pausa de ~1 min) → continuar para a rede (simulado) → "Valeu a pena?" (espelho de intenção) |
-| 3. Microatividades | `#pausas` | 6 cartões; cada um abre um painel com a atividade e o botão "Concluir atividade" |
-| 4. Ritual pré-sono | `#ritual` | Modo noite; escolha entre respiração, leitura ou reflexão; mensagem final acolhedora |
+Os indicadores usam dados de exemplo. As conclusões ficam em memória durante a demonstração e são apagadas ao recarregar a página ou ao clicar em **Reiniciar demonstração**. Sessões em redes sociais e sugestões de mensagens são simuladas.
 
-## Estrutura do projeto
+## Estrutura
 
-```
-pausa/
-├── index.html              # estrutura da página e moldura do celular
-├── css/
-│   ├── tokens.css          # cores, tipografia, raios, tema noite
-│   ├── base.css            # reset, palco, moldura, responsividade
-│   ├── components.css      # botões, cartões, opções, painel, anel de tempo, respiração
-│   └── screens.css         # estilos de cada tela
-└── js/
-    ├── icons.js            # ícones SVG e logotipo
-    ├── data.js             # textos e opções (fácil de editar)
-    ├── state.js            # estado local da demonstração
-    ├── ui.js               # utilitários: botões, painel, aviso, temporizadores
-    ├── components.js       # anel de contagem e respiração guiada
-    ├── screens/            # uma tela por arquivo
-    │   ├── home.js
-    │   ├── session.js
-    │   ├── activities.js
-    │   └── ritual.js
-    └── app.js              # rotas, barra de abas, relógio, painel de apresentação
-```
+As telas usam componentes Angular independentes e o Angular Router. Os textos e as opções ficam em `src/app/core/pausa-data.ts`, e o estado da demonstração fica em `src/app/core/pausa-state.ts`. Os componentes comuns ficam em `src/app/shared`, e os estilos em `src/styles`.
 
-Tecnologia: HTML, CSS e JavaScript puro, sem dependências nem etapa de build.
-Para mudar textos, atividades ou opções, edite `js/data.js`. Para mudar cores, edite `css/tokens.css`.
-
-## Observações
-
-- A fonte Manrope vem do Google Fonts; sem internet, o app usa a fonte do sistema.
-- Recarregar a página reinicia a demonstração.
-- Os ícones das redes sociais são genéricos (câmera, nota musical, play), sem logotipos de marca.
+O comando `npm run build` gera os arquivos estáticos em `dist/pausa-angular/browser`. A fonte Manrope é carregada pelo navegador via Google Fonts, com a fonte do sistema como alternativa.

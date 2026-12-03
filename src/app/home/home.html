@@ -1,0 +1,70 @@
+<header class="home-top">
+  <div class="brand">
+    <img class="logo" src="pausa.svg" alt="" /><span class="brand-name">Pausa</span>
+  </div>
+  <span class="avatar" role="img" [attr.aria-label]="'Perfil de ' + state.userName">{{
+    state.userName[0]
+  }}</span>
+</header>
+
+<section class="hello">
+  <h1 class="title">{{ greeting }}, {{ state.userName }}.</h1>
+  <p class="lead">Antes do próximo scroll, um respiro.</p>
+</section>
+
+<section class="card stats" aria-label="Resumo dos últimos 7 dias">
+  <div class="stats-head">
+    <div>
+      <p class="card-cat">Tempo recuperado</p>
+      <p class="stat-big">{{ total }}</p>
+      <p class="stat-sub">nos últimos 7 dias</p>
+    </div>
+    <span class="tag">Dados de exemplo</span>
+  </div>
+  <div class="bars" aria-hidden="true">
+    @for (bar of bars; track bar.label) {
+      <div class="bar" [class.is-today]="$last" [title]="bar.minutes + ' min'">
+        <div class="bar-track">
+          <span
+            class="bar-fill"
+            [style.height.%]="bar.height"
+            [style.animation-delay.s]="$index * 0.05"
+          ></span>
+        </div>
+        <em>{{ bar.label }}</em>
+      </div>
+    }
+  </div>
+  <div class="stats-foot">
+    <span pausaIcon="leaf"></span>
+    <span
+      ><strong>{{ state.pauses() }} microatividades</strong> feitas no lugar do feed</span
+    >
+  </div>
+</section>
+
+<section class="actions">
+  <button class="action action-primary" type="button" routerLink="/sessao">
+    <span class="action-ic"><span pausaIcon="sparkle"></span></span>
+    <span class="action-text">
+      <strong>Quero acessar uma rede social</strong>
+      <small>Defina sua intenção primeiro</small>
+    </span>
+    <span pausaIcon="arrowRight" class="action-arrow"></span>
+  </button>
+
+  <button class="action action-night" type="button" routerLink="/ritual">
+    <span class="action-ic"><span pausaIcon="moon"></span></span>
+    <span class="action-text">
+      <strong>Hora de desacelerar</strong>
+      <small>Ritual pré-sono · cerca de 3 min</small>
+    </span>
+    <span pausaIcon="arrowRight" class="action-arrow"></span>
+  </button>
+</section>
+
+<button class="row-link" type="button" routerLink="/pausas">
+  <span class="tile"><span pausaIcon="leaf"></span></span>
+  <span><strong>Microatividades</strong><small>6 alternativas rápidas ao feed</small></span>
+  <span pausaIcon="arrowRight"></span>
+</button>

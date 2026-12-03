@@ -1,0 +1,33 @@
+<header class="page-head">
+  <h1 class="title">Microatividades</h1>
+  <p class="lead">Pequenas alternativas ao feed. Escolha uma e faça agora mesmo.</p>
+</header>
+<div class="act-grid">
+  @for (activity of activities; track activity.id) {
+    @let done = state.completedActivities().has(activity.id);
+    <button
+      #trigger
+      class="act-card"
+      type="button"
+      [attr.aria-label]="
+        activity.title +
+        ', ' +
+        activity.catLabel +
+        ', ' +
+        activity.min +
+        ' min' +
+        (done ? ', concluída' : '')
+      "
+      (click)="state.activeActivity.set({ activity, trigger })"
+    >
+      <span [class]="'tile cat-' + activity.cat"><span [pausaIcon]="activity.icon"></span></span>
+      <span class="card-cat">{{ activity.catLabel }}</span>
+      <strong class="act-title">{{ activity.title }}</strong>
+      <span class="act-meta"><span pausaIcon="clock"></span> {{ activity.min }} min</span>
+      @if (done) {
+        <span class="act-done"><span pausaIcon="check"></span></span>
+      }
+    </button>
+  }
+</div>
+<p class="demo-note">Conteúdos de exemplo para demonstração.</p>

@@ -169,6 +169,14 @@
 }
 .is-open .sheet-backdrop { opacity: 1; }
 .is-open .sheet { transform: none; }
+.sheet-backdrop-enter { animation: sheet-fade-in .3s var(--ease) both; }
+.sheet-panel-enter { animation: sheet-slide-in .4s var(--ease) both; }
+.sheet-leave { pointer-events: none; animation: sheet-fade-out .4s var(--ease) both; }
+.sheet-leave .sheet { animation: sheet-slide-out .4s var(--ease) both; }
+@keyframes sheet-fade-in { from { opacity: 0; } }
+@keyframes sheet-fade-out { to { opacity: 0; } }
+@keyframes sheet-slide-in { from { transform: translateY(100%); } }
+@keyframes sheet-slide-out { to { transform: translateY(100%); } }
 .sheet-handle { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 6px; }
 .sheet-x { position: absolute; top: 12px; right: 12px; }
 .sheet-head { display: flex; align-items: center; gap: 14px; margin: 14px 44px 18px 0; }
