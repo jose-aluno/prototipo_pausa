@@ -1,0 +1,121 @@
+/* Reset e estrutura geral (palco + moldura do celular) */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font: var(--fs-body)/1.5 var(--font);
+  color: var(--stage-ink);
+  background: var(--stage);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+h1, h2, h3, p, ol, ul { margin: 0; }
+button {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0;
+  cursor: pointer; text-align: inherit; -webkit-tap-highlight-color: transparent;
+}
+button:disabled { cursor: not-allowed; }
+input, textarea { font: inherit; font-size: 16px; color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 8px; }
+[hidden], .is-hidden { display: none !important; }
+
+.ic { display: inline-flex; width: 22px; height: 22px; flex: none; }
+.ic svg { width: 100%; height: 100%; }
+
+/* ---------- Palco ---------- */
+.stage {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 72px;
+  padding: 24px;
+}
+
+/* ---------- Celular ---------- */
+.device {
+  color-scheme: light;
+  position: relative;
+  width: 390px;
+  height: min(844px, calc(100dvh - 48px));
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--ink);
+  background: var(--bg);
+  border-radius: 46px;
+  box-shadow:
+    0 0 0 10px #161A1B,
+    0 0 0 11px #2B3132,
+    0 30px 70px rgba(18, 28, 28, .28);
+  transition: background .6s var(--ease), color .6s var(--ease);
+}
+.device.is-night { color-scheme: dark; }
+
+.statusbar {
+  height: 46px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 30px 0 34px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.status-icons { display: flex; gap: 6px; align-items: center; }
+.status-icons svg { fill: currentColor; }
+
+.screen {
+  flex: 1;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  outline: none;
+}
+.screen::-webkit-scrollbar { display: none; }
+
+/* Cada tela é uma "view" que entra com um fade suave */
+.view {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 20px 28px;
+  animation: viewIn .45s var(--ease) both;
+}
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Painel de apresentação ---------- */
+.stage-info { display: none; width: 300px; color: var(--stage-ink); }
+
+@media (min-width: 1000px) {
+  .stage-info { display: block; }
+}
+
+/* ---------- Celular de verdade: tela cheia ---------- */
+@media (max-width: 600px) {
+  body { background: var(--bg); }
+  .stage { padding: 0; display: block; }
+  .device {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .statusbar { display: none; }
+  .view { padding-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

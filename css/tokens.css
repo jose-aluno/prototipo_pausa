@@ -1,0 +1,77 @@
+/*
+  Pausa — tokens de design
+  VOICE   calmo, acolhedor, sem culpa
+  IDEA    um app real de bem-estar: um respiro entre o impulso e o feed
+  COLOUR  papel quente + verde-petróleo profundo; noite em azul-tinta com lavanda
+  TYPE    Manrope (geométrica e suave), 4 tamanhos
+*/
+:root {
+  color-scheme: light dark;
+
+  /* Palco (fora do celular) acompanha o tema do visualizador */
+  --stage: light-dark(#E8E3DA, #121516);
+  --stage-ink: light-dark(#1D2A2C, #E8ECEA);
+  --stage-ink-2: light-dark(#5A6563, #A3ADAA);
+  --stage-line: light-dark(#D6D0C5, #2A2F30);
+
+  /* App — tema dia */
+  --bg: #F6F3EE;
+  --surface: #FFFFFF;
+  --surface-2: #EFEBE4;
+  --ink: #1D2A2C;
+  --ink-2: #55615F;
+  --ink-3: #85908C;
+  --line: #E5E0D7;
+
+  --primary: #2E5E58;
+  --primary-strong: #224843;
+  --primary-ink: #FFFFFF;
+  --primary-soft: #DFEBE7;
+
+  --night: #141B31;
+  --night-ink: #EDEBFF;
+
+  /* Tons de categoria (suaves, só em ícones) */
+  --cat-corpo: #F6E2D3;
+  --cat-curiosidade: #F4EBC8;
+  --cat-leitura: #E7E3F4;
+  --cat-conhecimento: #DCE6F2;
+  --cat-respiracao: #DFEBE7;
+  --cat-conexao: #F5DFE0;
+
+  /* Forma */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(29, 42, 44, .04), 0 6px 18px rgba(29, 42, 44, .05);
+
+  /* Tipo */
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-title: 28px;
+  --fs-h2: 19px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+
+  /* Movimento */
+  --ease: cubic-bezier(.22, .8, .26, 1);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Ritual pré-sono: a mesma interface, em modo noite */
+.device.is-night {
+  --bg: #0F1528;
+  --surface: #182039;
+  --surface-2: #1F2847;
+  --ink: #E8E9F4;
+  --ink-2: #A8AECB;
+  --ink-3: #7B829F;
+  --line: #2A3354;
+
+  --primary: #B9B6F3;
+  --primary-strong: #CDCBF8;
+  --primary-ink: #141A30;
+  --primary-soft: #262F55;
+}
